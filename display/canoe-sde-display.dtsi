@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: BSD-3-Clause
 /*
- * Copyright (c) 2024-2025 Qualcomm Innovation Center, Inc. All rights reserved.
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
  */
 
 #include "canoe-sde-display-pinctrl.dtsi"
@@ -12,6 +12,8 @@
 		compatible = "qcom,wb-display";
 		cell-index = <0>;
 		label = "wb_display0";
+		qcom,op-label = "hwio";
+		status = "ok";
 		clocks = <&dispcc DISP_CC_MDSS_MDP_CLK>;
 		clock-names = "mdp_core_clk";
 	};
@@ -20,6 +22,8 @@
 		compatible = "qcom,wb-display";
 		cell-index = <1>;
 		label = "wb_display1";
+		qcom,op-label = "hwio";
+		status = "ok";
 		clocks = <&dispcc DISP_CC_MDSS_MDP_CLK>;
 		clock-names = "mdp_core_clk";
 	};
@@ -114,14 +118,17 @@
 	vdd-supply = <&L11B>;
 	tvdd-supply = <&L4B>;
 
-	pinctrl-names = "panel_active", "panel_active_with_esync", "panel_suspend";
+	pinctrl-names = "panel_active", "panel_active_with_esync", "panel_active_with_esync_without_te", "panel_suspend";
 	pinctrl-0 = <&sde_dsi_active &sde_te_active &sde_esync0_suspend
 			&sde_mdp_vsync_p_1p2_active &sde_mdp_vsync_p_1p8_active
 			&sde_disp0_rst_1p2_active &sde_disp0_rst_1p8_active>;
 	pinctrl-1 = <&sde_dsi_active &sde_te_active &sde_esync0_active
 			&sde_mdp_vsync_p_1p2_active &sde_mdp_vsync_p_1p8_active
 			&sde_disp0_rst_1p2_active &sde_disp0_rst_1p8_active>;
-	pinctrl-2 = <&sde_dsi_suspend &sde_te_suspend &sde_esync0_suspend
+	pinctrl-2 = <&sde_dsi_active &sde_te_function0 &sde_esync0_active
+			&sde_mdp_vsync_p_1p2_active &sde_mdp_vsync_p_1p8_active
+			&sde_disp0_rst_1p2_active &sde_disp0_rst_1p8_active>;
+	pinctrl-3 = <&sde_dsi_suspend &sde_te_suspend &sde_esync0_suspend
 			&sde_mdp_vsync_p_1p2_active &sde_mdp_vsync_p_1p8_active
 			&sde_disp0_rst_1p2_active &sde_disp0_rst_1p8_active>;
 };
@@ -161,10 +168,11 @@
 	vdd-supply = <&L11B>;
 	tvdd-supply = <&L4B>;
 
-	pinctrl-names = "panel_active", "panel_active_with_esync", "panel_suspend";
+	pinctrl-names = "panel_active", "panel_active_with_esync", "panel_active_with_esync_without_te", "panel_suspend";
 	pinctrl-0 = <&sde_dsi1_active &sde_te1_active &sde_esync1_suspend>;
 	pinctrl-1 = <&sde_dsi1_active &sde_te1_active &sde_esync1_active>;
-	pinctrl-2 = <&sde_dsi1_suspend &sde_te1_suspend &sde_esync1_suspend>;
+	pinctrl-2 = <&sde_dsi1_active &sde_te1_function0 &sde_esync1_active>;
+	pinctrl-3 = <&sde_dsi1_suspend &sde_te1_suspend &sde_esync1_suspend>;
 };
 
 &mdss_mdp {
@@ -363,9 +371,7 @@
 
 &dsi_nt37802_amoled_video_psr_vhm {
 	qcom,mdss-esync;
-	qcom,mdss-esync-hsync-milli-pulse-width = <500>;
-	qcom,mdss-esync-emsync-fps = <120>;
-	qcom,mdss-esync-emsync-milli-pulse-width = <500>;
+	qcom,mdss-dsi-panel-esync-emsync-switch-enabled;
 
 	qcom,qsync-enable;
 	qcom,vrr-enable;
