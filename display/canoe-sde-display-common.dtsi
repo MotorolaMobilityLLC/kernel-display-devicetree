@@ -1007,6 +1007,14 @@
 
 &dsi_sharp_qhd_plus_dsc_cmd {
 	qcom,dsi-select-clocks = "pll_byte_clk0", "pll_dsi_clk0";
+
+	qcom,esd-check-enabled;
+	qcom,mdss-dsi-panel-status-check-mode = "reg_read";
+	qcom,mdss-dsi-panel-status-command = [06 01 00 01 00 00 01 0c];
+	qcom,mdss-dsi-panel-status-command-state = "dsi_lp_mode";
+	qcom,mdss-dsi-panel-status-value = <0x07>;
+	qcom,mdss-dsi-panel-status-read-length = <1>;
+
 	qcom_mdss_dsi_display_timings_322: qcom,mdss-dsi-display-timings {
 		timing_0_323: timing@0 { /* 120 FPS */
 			qcom,mdss-dsi-panel-phy-timings = [00 1a 07 06 16 15 07
@@ -1019,6 +1027,14 @@
 
 &dsi_sharp_qhd_plus_dsc_video {
 	qcom,dsi-select-clocks = "pll_byte_clk0", "pll_dsi_clk0";
+
+	qcom,esd-check-enabled;
+	qcom,mdss-dsi-panel-status-check-mode = "reg_read";
+	qcom,mdss-dsi-panel-status-command = [06 01 00 01 00 00 01 0a];
+	qcom,mdss-dsi-panel-status-command-state = "dsi_lp_mode";
+	qcom,mdss-dsi-panel-status-value = <0x1c>;
+	qcom,mdss-dsi-panel-status-read-length = <1>;
+
 	qcom_mdss_dsi_display_timings_324: qcom,mdss-dsi-display-timings {
 		timing_0_325: timing@0 { /* 120 FPS */
 			qcom,mdss-dsi-panel-phy-timings = [00 1a 07 06 16 15 07
@@ -1202,6 +1218,14 @@
 		timing_19: timing@19 { /* WQHD 165FPS cmd mode*/
 			qcom,mdss-dsi-panel-phy-timings = [00 39 0e 0e 17 14 0e
 				0e 0e 02 04 00 2c 11];
+			qcom,display-topology = <2 2 1>;
+			qcom,default-topology-index = <0>;
+			qcom,qsync-mode-min-refresh-rate = <30>;
+		};
+
+		timing_20: timing@20 {
+			qcom,mdss-dsi-panel-phy-timings = [00 3d 0f 0f 19 15 0f
+				10 0e 02 04 00 2f 13];
 			qcom,display-topology = <2 2 1>;
 			qcom,default-topology-index = <0>;
 			qcom,qsync-mode-min-refresh-rate = <30>;
