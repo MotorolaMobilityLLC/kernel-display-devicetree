@@ -9,7 +9,7 @@
 		compatible = "qcom,dsi-display";
 		label = "primary";
 		qcom,op-label = "hfi";
-		status = "disabled";
+		status = "ok";
 
 		qcom,dsi-ctrl = <&mdss_dsi2 &mdss_dsi3>;
 		qcom,dsi-phy = <&mdss_dsi_phy2 &mdss_dsi_phy3>;
@@ -26,7 +26,7 @@
 		compatible = "qcom,dsi-display";
 		label = "secondary";
 		qcom,op-label = "hfi";
-		status = "disabled";
+		status = "ok";
 
 		qcom,dsi-ctrl = <&mdss_dsi2 &mdss_dsi3>;
 		qcom,dsi-phy = <&mdss_dsi_phy2 &mdss_dsi_phy3>;
