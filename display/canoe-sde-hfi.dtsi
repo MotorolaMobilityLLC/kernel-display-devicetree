@@ -15,7 +15,7 @@
 
 	smmu_sde_unsec1: qcom,smmu_sde_unsec_cb@1 {
 		qcom,op-label = "hfi";
-		status = "disabled";
+		status = "ok";
 		compatible = "qcom,smmu_sde_unsec";
 		iommus = <&apps_smmu 0x800 0x2>;
 		memory-region = <&smmu_sde_iommu_region_partition1>;
@@ -26,7 +26,7 @@
 
 	smmu_sde_sec1: qcom,smmu_sde_sec_cb@1 {
 		qcom,op-label = "hfi";
-		status = "disabled";
+		status = "ok";
 		compatible = "qcom,smmu_sde_sec";
 		iommus = <&apps_smmu 0x801 0x0>;
 		memory-region = <&smmu_sde_iommu_region_partition1>;
