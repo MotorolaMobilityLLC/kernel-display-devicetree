@@ -7,7 +7,7 @@
 	mdss_mdp1: qcom,mdss_mdp@1 {
 		compatible = "qcom,sde-kms-hfi";
 		qcom,op-label = "hfi";
-		status = "ok";
+		status = "disabled";
 		qcom,sde-hw-version = <0xd0000000>;
 		reg = <0x0 0x09800000 0x0 0x1c8800>,
 			<0x0 0x09b16000 0x0 0x2008>,
@@ -345,7 +345,7 @@
 	mdss_dsi2: qcom,mdss_dsi_ctrl2@2 {
 		compatible = "qcom,dsi-ctrl-hfi-hw-v2.10";
 		qcom,op-label = "hfi";
-		status = "ok";
+		status = "disabled";
 		label = "dsi-ctrl-0";
 		cell-index = <0>;
 		frame-threshold-time-us = <800>;
@@ -357,7 +357,7 @@
 	mdss_dsi3: qcom,mdss_dsi_ctrl3@3 {
 		compatible = "qcom,dsi-ctrl-hfi-hw-v2.10";
 		qcom,op-label = "hfi";
-		status = "ok";
+		status = "disabled";
 		label = "dsi-ctrl-1";
 		cell-index = <1>;
 		frame-threshold-time-us = <800>;
@@ -369,7 +369,7 @@
 	mdss_dsi_phy2: qcom,mdss_dsi_phy2@2 {
 		compatible = "qcom,dsi-hfi-phy-v7.2";
 		qcom,op-label = "hfi";
-		status = "ok";
+		status = "disabled";
 		label = "dsi-phy-0";
 		cell-index = <0>;
 		#clock-cells = <1>;
@@ -395,7 +395,7 @@
 	mdss_dsi_phy3: qcom,mdss_dsi_phy3@3 {
 		compatible = "qcom,dsi-hfi-phy-v7.2";
 		qcom,op-label = "hfi";
-		status = "ok";
+		status = "disabled";
 		label = "dsi-phy-1";
 		cell-index = <1>;
 		#clock-cells = <1>;

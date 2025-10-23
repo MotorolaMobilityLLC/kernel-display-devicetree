@@ -12,7 +12,7 @@
 		cell-index = <0>;
 		label = "wb_display0";
 		qcom,op-label = "hfi";
-		status = "ok";
+		status = "disabled";
 	};
 
 	sde_wb3: qcom,wb-display@3 {
@@ -20,7 +20,7 @@
 		cell-index = <1>;
 		label = "wb_display1";
 		qcom,op-label = "hfi";
-		status = "ok";
+		status = "disabled";
 	};
 };
 
