@@ -26,13 +26,13 @@
 	qcom_msmhdcp: qcom,msm_hdcp {
 		compatible = "qcom,msm-hdcp";
 		qcom,op-label = "hwio";
-		status = "ok";
+		status = "disabled";
 	};
 
 	sde_dp_pll: qcom,dp_pll@88eb000 {
 		compatible = "qcom,dp-pll-3nm-v1";
 		qcom,op-label = "hwio";
-		status = "ok";
+		status = "disabled";
 		#clock-cells = <1>;
 	};
 
@@ -40,7 +40,7 @@
 		cell-index = <0>;
 		compatible = "qcom,dp-display";
 		qcom,op-label = "hwio";
-		status = "ok";
+		status = "disabled";
 
 		usb-phy = <&usb_qmp_dp_phy>;
 		qcom,ext-disp = <&ext_disp>;
@@ -199,7 +199,7 @@
 	smmu_sde_unsec: qcom,smmu_sde_unsec_cb {
 		compatible = "qcom,smmu_sde_unsec";
 		qcom,op-label = "hwio";
-		status = "ok";
+		status = "disabled";
 		iommus = <&apps_smmu 0x800 0x2>;
 		memory-region = <&smmu_sde_iommu_region_partition>;
 		qcom,iommu-faults = "non-fatal";
@@ -212,7 +212,7 @@
 	smmu_sde_sec: qcom,smmu_sde_sec_cb {
 		compatible = "qcom,smmu_sde_sec";
 		qcom,op-label = "hwio";
-		status = "ok";
+		status = "disabled";
 		iommus = <&apps_smmu 0x801 0x0>;
 		memory-region = <&smmu_sde_iommu_region_partition>;
 		qcom,iommu-faults = "non-fatal";
@@ -225,7 +225,7 @@
 		cell-index = <0>;
 		compatible = "qcom,sde-cesta";
 		qcom,op-label = "hwio";
-		status = "ok";
+		status = "disabled";
 		reg = <0x0 0x09bc2000 0x0 0x850>,
 			<0x0 0x9bd8000 0x0 0x60>,
 			<0x0 0x9bd9000 0x0 0x30>,
