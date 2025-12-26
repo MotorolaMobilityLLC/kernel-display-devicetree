@@ -96,7 +96,7 @@
 };
 
 &dsi_nt37802_amoled_cmd_i2c_cphy {
-	qcom,panel-supply-entries = <&dsi_panel_pwr_supply>;
+	qcom,panel-supply-entries = <&dsi_panel_pwr_ext_ddic_supply>;
 	qcom,mdss-dsi-bl-pmic-control-type = "bl_ctrl_dcs";
 	qcom,mdss-dsi-bl-min-level = <15>;
 	qcom,mdss-dsi-bl-max-level = <4095>;
@@ -158,4 +158,11 @@
 &sde_dsi {
 	vdd-supply = <&L11B>;
 	qcom,dsi-default-panel = <&dsi_nt37802_amoled_cmd_cphy>;
+};
+
+&spi19 {
+	synaptics_tcm@0 {
+		panel = <&dsi_nt37802_amoled_cmd_i2c_cphy
+			&dsi_nt37802_amoled_cmd_cphy>;
+	};
 };
