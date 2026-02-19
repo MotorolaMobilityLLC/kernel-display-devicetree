@@ -13,6 +13,9 @@ dtbo-$(CONFIG_ARCH_ART) += display/art-sde.dtbo \
 		display/art-sde-display-rcm-peach-sn300u-overlay.dtbo \
 		display/art-sde-display-qrd-sku1-overlay.dtbo \
 		display/art-sde-display-qrd-sku2-overlay.dtbo
+else
+dtbo-$(CONFIG_ARCH_ART) +=  display/trustedvm-art-sde-display-omtp-overlay.dtbo \
+			display/trustedvm-art-sde-display-mtp-overlay.dtbo
 endif
 
 ifneq ($(CONFIG_ARCH_QTI_VM), y)
