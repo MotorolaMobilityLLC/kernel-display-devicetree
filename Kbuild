@@ -18,7 +18,9 @@ dtbo-$(CONFIG_ARCH_ART) += display/art-sde.dtbo \
 		display/artl-sde-display-qrd-sku1-overlay.dtbo \
 		display/artl-sde-display-qrd-sku2-overlay.dtbo
 else
-dtbo-$(CONFIG_ARCH_ART) +=  display/trustedvm-art-sde-display-omtp-overlay.dtbo \
+dtbo-$(CONFIG_ARCH_ART) += display/trustedvm-art-sde-display-omtp-overlay.dtbo \
+			display/trustedvm-art-sde-display-cdp-overlay.dtbo \
+			display/trustedvm-art-sde-display-qrd-overlay.dtbo \
 			display/trustedvm-art-sde-display-mtp-overlay.dtbo
 endif
 
