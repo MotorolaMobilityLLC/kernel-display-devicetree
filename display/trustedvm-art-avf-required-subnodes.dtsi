@@ -151,7 +151,6 @@
 						&qcom_mdss_dsi_display_timings_290
 						&qcom_mdss_dsi_display_timings_292
 						&qcom_mdss_dsi_display_timings_294
-						&qcom_mdss_dsi_display_timings_296
 						&qcom_mdss_dsi_display_timings_30
 						&qcom_mdss_dsi_display_timings_32
 						&qcom_mdss_dsi_display_timings_320
@@ -278,7 +277,6 @@
 						&timing_0_291
 						&timing_0_293
 						&timing_0_295
-						&timing_0_297
 						&timing_0_31
 						&timing_0_321
 						&timing_0_323
