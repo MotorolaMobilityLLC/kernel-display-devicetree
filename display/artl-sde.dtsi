@@ -4,10 +4,3 @@
  */
 
 #include "art-sde.dtsi"
-
-&mdss_mdp {
-
-	qcom,sde-hw-version = <0xE0030000>;
-
-};
-
