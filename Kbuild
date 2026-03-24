@@ -21,7 +21,9 @@ dtbo-$(CONFIG_ARCH_ART) += display/art-sde.dtbo \
 		display/arth-sde-display-cdp-overlay.dtbo \
 		display/arth-sde-display-mtp-overlay.dtbo
 else
-dtbo-$(CONFIG_ARCH_ART) +=  display/trustedvm-art-sde-display-omtp-overlay.dtbo \
+dtbo-$(CONFIG_ARCH_ART) += display/trustedvm-art-sde-display-omtp-overlay.dtbo \
+			display/trustedvm-art-sde-display-cdp-overlay.dtbo \
+			display/trustedvm-art-sde-display-qrd-overlay.dtbo \
 			display/trustedvm-art-sde-display-mtp-overlay.dtbo
 endif
 
@@ -60,13 +62,22 @@ dtbo-$(CONFIG_ARCH_ALOR) += display/alor-sde.dtbo \
 		display/alor-sde-display-qrd-overlay.dtbo \
 		display/alor-sde-display-rcm-overlay.dtbo \
 		display/alor-sde-display-rumi-overlay.dtbo \
-		display/alor-sde-display-mtp-pmih010x-smb1398-overlay.dtbo
+		display/alor-sde-display-mtp-pmih010x-smb1398-overlay.dtbo \
+		display/alor-sde-display-mtp-harmonium-overlay.dtbo
 else
 dtbo-$(CONFIG_ARCH_ALOR) += display/trustedvm-alor-sde-display-atp-overlay.dtbo \
 		display/trustedvm-alor-sde-display-cdp-overlay.dtbo \
 		display/trustedvm-alor-sde-display-mtp-overlay.dtbo \
 		display/trustedvm-alor-sde-display-qrd-overlay.dtbo \
 		display/trustedvm-alor-sde-display-rcm-overlay.dtbo
+endif
+
+ifneq ($(CONFIG_ARCH_QTI_VM), y)
+dtbo-$(CONFIG_ARCH_PEBBLE) += display/pebble-sde.dtbo \
+		display/pebble-sde-display-cdp-overlay.dtbo \
+		display/pebble-sde-display-mtp-overlay.dtbo \
+		display/pebble-sde-display-qrd-overlay.dtbo \
+		display/pebble-sde-display-rcm-overlay.dtbo
 endif
 
 ifneq ($(CONFIG_ARCH_QTI_VM), y)
@@ -77,7 +88,8 @@ endif
 ifneq ($(CONFIG_ARCH_QTI_VM), y)
 dtbo-$(CONFIG_ARCH_X1E80100) += display/x1e80100-sde.dtbo \
 		display/x1e80100-sde-display-crd-overlay.dtbo \
-		display/x1e80100-sde-display-qcb-overlay.dtbo
+		display/x1e80100-sde-display-qcb-overlay.dtbo \
+		display/x1e80100-sde-display-qcp-overlay.dtbo
 endif
 
 ifneq ($(CONFIG_ARCH_QTI_VM), y)
@@ -111,6 +123,16 @@ dtbo-$(CONFIG_ARCH_SUN) += display/trustedvm-sun-sde-display-cdp-overlay.dtbo \
 		display/trustedvm-sun-sde-display-mtp-overlay.dtbo \
 		display/trustedvm-sun-sde-display-qrd-overlay.dtbo
 endif
+
+#ifneq ($(CONFIG_ARCH_QTI_VM), y)
+dtbo-$(CONFIG_ARCH_SHIKRA) += display/shikra-sde.dtbo \
+		display/shikra-sde-display-itp-overlay.dtbo \
+		display/shikra-sde-display-eitp-overlay.dtbo \
+		display/shikra-sde-display-atp-overlay.dtbo \
+		display/shikra-sde-display-itps-overlay.dtbo
+#else
+#dtbo-$(CONFIG_ARCH_SHIKRA) += display/trustedvm-shikra-sde-display-eitp-overlay.dtbo
+#endif
 
 ifneq ($(CONFIG_ARCH_QTI_VM), y)
 dtbo-$(CONFIG_ARCH_PARROT) += display/parrot-sde.dtbo \
@@ -197,7 +219,8 @@ ifneq ($(CONFIG_ARCH_QTI_VM), y)
 			dtbo-$(CONFIG_ARCH_SERAPH) += display/seraph-sde.dtbo \
 			display/seraph-sde-display-idp-overlay.dtbo \
 			display/seraph-sde-display-idp-no-display-overlay.dtbo \
-			display/seraph-sde-display-rumi-overlay.dtbo
+			display/seraph-sde-display-rumi-overlay.dtbo \
+			display/seraphp-sde-display-qar-overlay.dtbo
 		endif
 endif
 
@@ -205,6 +228,13 @@ dtbo-$(CONFIG_ARCH_BENGAL) += display/bengal-sde.dtbo \
 		display/bengal-sde-display-idp-overlay.dtbo \
 		display/bengal-sde-display-qrd-overlay.dtbo \
 		display/bengal-sde-display-idp-nopmi-overlay.dtbo
+
+ifneq ($(CONFIG_ARCH_QTI_VM), y)
+dtbo-$(CONFIG_ARCH_PIKACHU) += display/pikachu-sde.dtbo \
+		display/pikachu-sde-display-atp-overlay.dtbo \
+		display/pikachu-sde-display-idp-overlay.dtbo \
+		display/pikachu-sde-display-rumi-overlay.dtbo
+endif
 
 always-y    := $(dtb-y) $(dtbo-y)
 subdir-y    := $(dts-dirs)
