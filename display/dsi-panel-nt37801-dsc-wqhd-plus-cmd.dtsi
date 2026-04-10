@@ -4,7 +4,7 @@
  */
 
 &mdss_mdp {
-	dsi_nt37801_amoled_cmd: qcom,mdss_dsi_nt37801_wqhd_plus_cmd {
+	dsi_nt37801_amoled_cmd: qcom,mdss_dsi_nt37801_wqhd_plus_cmd111 {
 		qcom,mdss-dsi-panel-name =
 			"nt37801 amoled cmd mode dsi csot panel with DSC";
 		qcom,mdss-dsi-panel-type = "dsi_cmd_mode";
