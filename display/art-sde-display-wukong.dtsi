@@ -11,8 +11,20 @@
 	dsi_panel_pwr_supply_main: dsi_panel_pwr_supply_main {
 		#address-cells = <1>;
 		#size-cells = <0>;
-
 		qcom,panel-supply-entry@0 {
+			reg = <1>;
+			qcom,supply-name = "vdden";
+			qcom,supply-min-voltage = <1200000>;
+			qcom,supply-max-voltage = <1200000>;
+			qcom,supply-enable-load = <300000>;
+			qcom,supply-disable-load = <100>;
+			qcom,supply-pre-on-sleep = <0>;
+			qcom,supply-post-on-sleep = <1>;
+			qcom,supply-pre-off-sleep = <0>;
+			qcom,supply-post-off-sleep = <1>;
+		};
+
+		qcom,panel-supply-entry@1 {
 			reg = <0>;
 			qcom,supply-name = "vddio";
 			qcom,supply-min-voltage = <1800000>;
@@ -24,7 +36,7 @@
 			qcom,supply-pre-off-sleep = <0>;
 			qcom,supply-post-off-sleep = <0>;
 		};
-		qcom,panel-supply-entry@1 {
+		qcom,panel-supply-entry@2 {
 			reg = <1>;
 			qcom,supply-name = "vdd";
 			qcom,supply-min-voltage = <1200000>;
@@ -37,7 +49,7 @@
 			qcom,supply-post-off-sleep = <1>;
 		};
 
-		qcom,panel-supply-entry@2 {
+		qcom,panel-supply-entry@3 {
 			reg = <2>;
 			qcom,supply-name = "vci";
 			qcom,supply-min-voltage = <3000000>;
@@ -51,7 +63,16 @@
 		};
 	};
 
-
+	primary_panel_vdd_en: display_gpio_regulator@6 {
+		compatible = "qti-regulator-fixed";
+		regulator-name = "primary_panel_vdd_en";
+		regulator-min-microvolt = <1200000>;
+		regulator-max-microvolt = <1200000>;
+		regulator-enable-ramp-delay = <233>;
+		gpio = <&tlmm 192 0>;
+		enable-active-high;
+		regulator-boot-on;
+	};
 	primary_panel_vdd: display_gpio_regulator@5 {
 		compatible = "qti-regulator-fixed";
 		regulator-name = "primary_panel_vdd";
@@ -81,6 +102,7 @@
 };*/
 
 &sde_dsi {
+	vdden-supply = <&primary_panel_vdd_en>;
 	vdd-supply = <&primary_panel_vdd>;
 	pinctrl-names = "panel_active", "panel_suspend";
 	pinctrl-0 = <&sde_dsi_active &sde_te_active>;
@@ -91,6 +113,18 @@
 
 &mdss_mdp {
 	connectors = <&sde_dsi &sde_dsi1 &smmu_sde_unsec &smmu_sde_sec &sde_wb0 &sde_wb1>;
+};
+&dsi_nt37801_amoled_cmd {
+	qcom,panel-supply-entries = <&dsi_panel_pwr_supply_main>;
+	//qcom,panel-sec-supply-entries = <&dsi_panel_pwr_supply>;
+	qcom,mdss-dsi-bl-pmic-control-type = "bl_ctrl_dcs";
+	//qcom,mdss-dsi-sec-bl-pmic-control-type = "bl_ctrl_dcs";
+	qcom,mdss-dsi-bl-min-level = <10>;
+	qcom,mdss-dsi-bl-max-level = <4095>;
+	qcom,mdss-brightness-max-level = <8191>;
+	qcom,mdss-dsi-bl-inverted-dbv;
+	qcom,platform-reset-gpio = <&tlmm 210 0>;
+	//qcom,platform-sec-reset-gpio = <&tlmm 211 0>;
 };
 
 &mot_csot_nt37900_809_2484x2232_dsc_cmd_v1 {
@@ -134,66 +168,13 @@
 	qcom,mdss-dsi-panel-partition-refreshrate-under-dfps-list = <120 90>;*/
 
 	qcom,mdss-dsi-display-timings {
-		timing@0 { //60
-			qcom,framerate-group-no-duplicated;
-			qcom,framerate-group-120hz-based;
-			qcom,mdss-mdp-transfer-time-us = <12500>;
+		timing@0 { //1
+
+			qcom,mdss-dsi-panel-clockrate = <1000000000>;
 			qcom,display-topology = <2 2 1>;
 			qcom,default-topology-index = <0>;
-			qcom,mdss-dsi-panel-phy-timings = [00 1E 08 07 18 22 08
-							08 08 02 04 00 1A 0D];
-		};
-		timing@1 { //120
-			qcom,framerate-group-no-duplicated;
-			qcom,framerate-group-120hz-based;
-			qcom,mdss-dsi-panel-clockrate = <1560700000>;
-			qcom,display-topology = <2 2 1>;
-			qcom,default-topology-index = <0>;
-			qcom,mdss-dsi-panel-phy-timings = [00 36 0D 0D 1F 1C 0D
-							0E 0C 02 04 00 2A 12];
-		};
-		timing@2 { //90
-			qcom,framerate-group-no-duplicated;
-			qcom,framerate-group-90hz-based;
-			qcom,mdss-mdp-transfer-time-us = <7144>;
-			qcom,display-topology = <2 2 1>;
-			qcom,default-topology-index = <0>;
-			qcom,mdss-dsi-panel-phy-timings = [00 36 0D 0D 1F 1C 0D
-							0E 0C 02 04 00 2A 12];
-		};
-		timing@3 { //30
-			qcom,framerate-group-no-duplicated;
-			qcom,framerate-group-120hz-based;
-			qcom,mdss-dsi-panel-clockrate = <1560700000>;
-			qcom,display-topology = <2 2 1>;
-			qcom,default-topology-index = <0>;
-			qcom,mdss-dsi-panel-phy-timings = [00 36 0D 0D 1F 1C 0D
-							0E 0C 02 04 00 2A 12];
-		};
-		timing@4 { //24
-			qcom,framerate-group-no-duplicated;
-			qcom,framerate-group-120hz-based;
-			qcom,mdss-dsi-panel-clockrate = <1560700000>;
-			qcom,display-topology = <2 2 1>;
-			qcom,default-topology-index = <0>;
-			qcom,mdss-dsi-panel-phy-timings = [00 36 0D 0D 1F 1C 0D
-							0E 0C 02 04 00 2A 12];
-		};
-		timing@5 { //10
-			qcom,framerate-group-special-idle-10hz;
-			qcom,mdss-dsi-panel-clockrate = <1560700000>;
-			qcom,display-topology = <2 2 1>;
-			qcom,default-topology-index = <0>;
-			qcom,mdss-dsi-panel-phy-timings = [00 36 0D 0D 1F 1C 0D
-							0E 0C 02 04 00 2A 12];
-		};
-		timing@6 { //1
-			qcom,framerate-group-special-idle-1hz;
-			qcom,mdss-dsi-panel-clockrate = <1560700000>;
-			qcom,display-topology = <2 2 1>;
-			qcom,default-topology-index = <0>;
-			qcom,mdss-dsi-panel-phy-timings = [00 36 0D 0D 1F 1C 0D
-							0E 0C 02 04 00 2A 12];
+			qcom,mdss-dsi-panel-phy-timings = [00 22 08 09 19 17 09
+							09 09 02 04 00 1C 0E];
 		};
 	};
 };
@@ -214,7 +195,7 @@
 };
 
 &sde_dsi {
-	qcom,dsi-default-panel = <&mot_dummy_vid_qhd>;
+	qcom,dsi-default-panel = <&dsi_nt37801_amoled_cmd>;
 };
 
 /*&qupv3_se4_spi {
