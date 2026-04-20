@@ -83,23 +83,37 @@
 		enable-active-high;
 		regulator-boot-on;
 	};
-
-
-	/*dp_aux_flip_switch: dp_aux_flip {
-		compatible = "dp-aux-flip";
-		mmi,aux-switch-enable-gpio = <&tlmm 119 0>;
-		mmi,aux-switch-flip-gpio = <&tlmm 120 0>;
-	};*/
 };
 
-/*&sde_dp {
+&pmh0110_f_gpios {
+	dp_aux_en {
+		dp_aux_en_default: dp_aux_en_default {
+			pins = "gpio7";
+			function = "normal";
+			output-enable;
+			bias-disable;
+			power-source = <1>;
+		};
+	};
+
+	dp_aux_flip {
+		dp_aux_flip_default: dp_aux_flip_default {
+			pins = "gpio8";
+			function = "normal";
+			output-enable;
+			bias-disable;
+			power-source = <1>;
+		};
+	};
+};
+
+&sde_dp {
 	status = "ok";
-	qcom,dp-downgrade;
-	qcom,dp-hbr3-disable;
-	mmi,aux-switch-enable-gpio = <&tlmm 119 0>;
-	mmi,aux-switch-flip-gpio = <&tlmm 120 0>;
-	qcom,dp-aux-switch = <&dp_aux_flip_switch>;
-};*/
+	pinctrl-0 = <&dp_aux_en_default>, <&dp_aux_flip_default>;
+	mmi,aux-switch-enable-gpio = <&pmh0110_f_gpios 7 0>;
+	mmi,aux-switch-flip-gpio = <&pmh0110_f_gpios 8 0>;
+	qcom,dp-aux-switch = <&redriver_mmi>;
+};
 
 &sde_dsi {
 	vdden-supply = <&primary_panel_vdd_en>;
@@ -112,7 +126,7 @@
 
 
 &mdss_mdp {
-	connectors = <&sde_dsi &sde_dsi1 &smmu_sde_unsec &smmu_sde_sec &sde_wb0 &sde_wb1>;
+	connectors = <&sde_dsi &sde_dsi1 &smmu_sde_unsec &smmu_sde_sec &sde_wb0 &sde_wb1 &sde_dp>;
 };
 
 &mot_boe_ili97712A_1272x2772_dsc_cmd_v0 {
