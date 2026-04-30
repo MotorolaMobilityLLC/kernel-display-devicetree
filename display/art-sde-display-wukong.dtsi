@@ -6,6 +6,7 @@
 #include "art-sde-display.dtsi"
 #include "dsi-panel-mot-dummy-qhd-video.dtsi"
 #include "dsi-panel-mot-csot-nt37900-809-2484x2232-dsc-cmd-common-v1.dtsi"
+#include "dsi-panel-nt37801-dsc-wqhd-plus-sim.dtsi"
 
 &soc {
 	dsi_panel_pwr_supply_main: dsi_panel_pwr_supply_main {
@@ -127,6 +128,30 @@
 	//qcom,platform-sec-reset-gpio = <&tlmm 211 0>;
 };
 
+&dsi_nt37801_amoled_sim {
+	qcom,panel-supply-entries = <&dsi_panel_pwr_supply_main>;
+	//qcom,panel-sec-supply-entries = <&dsi_panel_pwr_supply>;
+	qcom,mdss-dsi-bl-pmic-control-type = "bl_ctrl_dcs";
+	//qcom,mdss-dsi-sec-bl-pmic-control-type = "bl_ctrl_dcs";
+	qcom,mdss-dsi-bl-min-level = <10>;
+	qcom,mdss-dsi-bl-max-level = <4095>;
+	qcom,mdss-brightness-max-level = <8191>;
+	qcom,mdss-dsi-bl-inverted-dbv;
+	qcom,platform-reset-gpio = <&tlmm 210 0>;
+	//qcom,platform-sec-reset-gpio = <&tlmm 211 0>;
+
+	qcom,dsi-select-clocks = "pll_byte_clk0", "pll_dsi_clk0";
+	qcom,mdss-dsi-display-timings {
+		timing@0 {
+			qcom,mdss-dsi-panel-phy-timings = [00 28 0a 0b 1b 1a 0a
+					0b 0a 02 04 00 21 0f];
+			qcom,display-topology = <2 2 1>;
+			qcom,default-topology-index = <0>;
+		};
+	};
+
+};
+
 &mot_csot_nt37900_809_2484x2232_dsc_cmd_v1 {
 	qcom,dsi-select-clocks = "pll_byte_clk0", "pll_dsi_clk0";
 	qcom,panel-supply-entries = <&dsi_panel_pwr_supply_main>;
@@ -195,7 +220,7 @@
 };
 
 &sde_dsi {
-	qcom,dsi-default-panel = <&dsi_nt37801_amoled_cmd>;
+	qcom,dsi-default-panel = <&dsi_nt37801_amoled_sim>;
 };
 
 /*&qupv3_se4_spi {
