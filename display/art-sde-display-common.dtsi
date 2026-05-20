@@ -52,6 +52,7 @@
 #include "dsi-panel-dual-rdp370f-rgb-video.dtsi"
 #include "dsi-panel-rdp370f-rgb-video.dtsi"
 #include "dsi-panel-ext-bridge-1080p.dtsi"
+#include "dsi-panel-ili97680a-dsc-10bit-cmd.dtsi"
 #include "art-sde-display-pinctrl-common.dtsi"
 
 &soc {
@@ -593,6 +594,20 @@
 	};
 };
 
+&dsi_ili97680a_amoled_dsc_10b_cmd {
+	qcom,dsi-select-clocks = "pll_byte_clk0", "pll_dsi_clk0";
+	qcom,dsi-select-sec-clocks = "pll_byte_clk1", "pll_dsi_clk1";
+
+	qcom_mdss_dsi_display_timings_359:qcom,mdss-dsi-display-timings {
+		timing_0_360:timing@0 {
+			qcom,mdss-dsi-panel-phy-timings = [00 2C 0C 0C 1D 1B 0C
+					0C 0B 02 04 00 23 11];
+			qcom,display-topology = <2 2 1>;
+			qcom,default-topology-index = <0>;
+		};
+	};
+};
+
 &dsi_nt37801_amoled_cmd {
 	qcom,dsi-select-clocks = "pll_byte_clk0", "pll_dsi_clk0";
 	qcom,dsi-select-sec-clocks = "pll_byte_clk1", "pll_dsi_clk1";
@@ -1047,6 +1062,20 @@
 			qcom,display-topology = <2 2 1>;
 			qcom,default-topology-index = <0>;
 		};
+
+		timing_1_352: timing@1 {
+			qcom,mdss-dsi-panel-phy-timings = [00 00 00 00 21 1d 06
+				19 07 02 04 00 00 00];
+			qcom,display-topology = <2 2 1>;
+			qcom,default-topology-index = <0>;
+		};
+
+		timing_2_352: timing@2 {
+			qcom,mdss-dsi-panel-phy-timings = [00 00 00 00 1e 17 04
+				19 03 02 04 00 00 00];
+			qcom,display-topology = <2 2 1>;
+			qcom,default-topology-index = <0>;
+		};
 	};
 };
 
@@ -1092,6 +1121,7 @@
 &dsi_nt37802_amoled_cmd_i2c_cphy {
 	qcom,dsi-select-clocks = "pll_byte_clk0", "pll_dsi_clk0";
 	qcom,esd-check-enabled;
+	qcom,esd-check-host-controlled;
 	qcom,mdss-dsi-panel-status-check-mode = "reg_read";
 	qcom,mdss-dsi-panel-status-command = [06 01 00 01 00 00 01 0a];
 	qcom,mdss-dsi-panel-status-command-state = "dsi_lp_mode";
