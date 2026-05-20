@@ -295,13 +295,12 @@
 	qcom,dsi-default-panel = <&dsi_nt37801_amoled_sim>;
 };
 
-/*&qupv3_se4_spi {
+&spi19 {
 	goodix-berlin@0 {
 		panel = <
-			&mot_csot_nt37900_809_2484x2232_dsc_cmd_v1
-			&mot_csot_nt37900_809_2484x2232_dsc_cmd>;
+			&mot_boe_ili97712A_1272x2772_dsc_cmd_v0>;
 	};
-};*/
+};
 
 
 
