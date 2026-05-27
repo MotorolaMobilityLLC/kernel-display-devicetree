@@ -302,6 +302,8 @@
 	};
 };
 
-
-
+&battery_charger {
+	qcom,display-panels = <
+			&mot_boe_ili97712A_1272x2772_dsc_cmd_v0>;
+};
 
