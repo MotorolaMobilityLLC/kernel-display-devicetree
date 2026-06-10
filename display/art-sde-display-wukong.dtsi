@@ -11,59 +11,59 @@
 	dsi_panel_pwr_supply_main: dsi_panel_pwr_supply_main {
 		#address-cells = <1>;
 		#size-cells = <0>;
-		qcom,panel-supply-entry@0 {
+		/*qcom,panel-supply-entry@0 {
 			reg = <1>;
 			qcom,supply-name = "vdden";
 			qcom,supply-min-voltage = <1200000>;
 			qcom,supply-max-voltage = <1200000>;
 			qcom,supply-enable-load = <300000>;
 			qcom,supply-disable-load = <100>;
-			qcom,supply-pre-on-sleep = <0>;
+			qcom,supply-pre-on-sleep = <1>;
 			qcom,supply-post-on-sleep = <1>;
-			qcom,supply-pre-off-sleep = <0>;
+			qcom,supply-pre-off-sleep = <1>;
 			qcom,supply-post-off-sleep = <1>;
-		};
+		};*/
 
-		qcom,panel-supply-entry@1 {
+		qcom,panel-supply-entry@0 {
 			reg = <0>;
 			qcom,supply-name = "vddio";
 			qcom,supply-min-voltage = <1800000>;
 			qcom,supply-max-voltage = <1800000>;
 			qcom,supply-enable-load = <300000>;
 			qcom,supply-disable-load = <100>;
-			qcom,supply-pre-on-sleep = <0>;
+			qcom,supply-pre-on-sleep = <1>;
 			qcom,supply-post-on-sleep = <1>;
-			qcom,supply-pre-off-sleep = <0>;
-			qcom,supply-post-off-sleep = <0>;
+			qcom,supply-pre-off-sleep = <1>;
+			qcom,supply-post-off-sleep = <1>;
 		};
-		qcom,panel-supply-entry@2 {
+		qcom,panel-supply-entry@1 {
 			reg = <1>;
 			qcom,supply-name = "vdd";
 			qcom,supply-min-voltage = <1200000>;
 			qcom,supply-max-voltage = <1200000>;
 			qcom,supply-enable-load = <300000>;
 			qcom,supply-disable-load = <100>;
-			qcom,supply-pre-on-sleep = <0>;
+			qcom,supply-pre-on-sleep = <1>;
 			qcom,supply-post-on-sleep = <1>;
-			qcom,supply-pre-off-sleep = <0>;
+			qcom,supply-pre-off-sleep = <1>;
 			qcom,supply-post-off-sleep = <1>;
 		};
 
-		qcom,panel-supply-entry@3 {
+		qcom,panel-supply-entry@2 {
 			reg = <2>;
 			qcom,supply-name = "vci";
 			qcom,supply-min-voltage = <3000000>;
 			qcom,supply-max-voltage = <3000000>;
 			qcom,supply-enable-load = <300000>;
-			qcom,supply-disable-load = <0>;
-			qcom,supply-pre-on-sleep = <0>;
-			qcom,supply-post-on-sleep = <0>;
-			qcom,supply-pre-off-sleep = <0>;
+			qcom,supply-disable-load = <1>;
+			qcom,supply-pre-on-sleep = <1>;
+			qcom,supply-post-on-sleep = <1>;
+			qcom,supply-pre-off-sleep = <1>;
 			qcom,supply-post-off-sleep = <1>;
 		};
 	};
 
-	primary_panel_vdd_en: display_gpio_regulator@6 {
+	/*primary_panel_vdd_en: display_gpio_regulator@6 {
 		compatible = "qti-regulator-fixed";
 		regulator-name = "primary_panel_vdd_en";
 		regulator-min-microvolt = <1200000>;
@@ -72,7 +72,7 @@
 		gpio = <&tlmm 192 0>;
 		enable-active-high;
 		regulator-boot-on;
-	};
+	};*/
 	primary_panel_vdd: display_gpio_regulator@5 {
 		compatible = "qti-regulator-fixed";
 		regulator-name = "primary_panel_vdd";
@@ -116,7 +116,7 @@
 };
 
 &sde_dsi {
-	vdden-supply = <&primary_panel_vdd_en>;
+	//vdden-supply = <&primary_panel_vdd_en>;
 	vdd-supply = <&primary_panel_vdd>;
 	pinctrl-names = "panel_active", "panel_suspend";
 	pinctrl-0 = <&sde_dsi_active &sde_te_active>;
