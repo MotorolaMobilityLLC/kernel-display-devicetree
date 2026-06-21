@@ -83,9 +83,8 @@
 
 &sde_dsi {
 	vddio-supply = <&display_panel_vddio>;
+	vdd-supply = <&display_panel_vdd>;
 	vci-supply = <&L4E>;
-	ibb-supply = <&display_panel_ibb>;
-	extvdd-supply = <&display_panel_extvdd>;
 
 	qcom,dsi-default-panel = <&dsi_vtdr6130_amoled_120hz_cmd>;
 };
@@ -95,19 +94,22 @@
 	#size-cells = <0>;
 	status = "ok";
 	qcom,touch-active = "goodix,gt9916S";
+	qcom,la-vm;
 
 	goodix-berlin@0 {
 		compatible = "goodix,gt9916S";
 		reg = <0>;
 		spi-max-frequency = <1000000>;
 
+		goodix,iovdd-name = "iovdd";
+		iovdd-supply = <&display_panel_vddio>;
 		goodix,avdd-name = "avdd";
-		avdd-supply = <&L4E>;
+		avdd-supply = <&touch_panel_avdd>;
 
 		interrupt-parent = <&tlmm>;
-		interrupts = <91 0x2008>;
-		goodix,reset-gpio = <&tlmm 90 0x00>;
-		goodix,irq-gpio = <&tlmm 91 0x2008>;
+		interrupts = <105 0x2008>;
+		goodix,reset-gpio = <&tlmm 95 0x00>;
+		goodix,irq-gpio = <&tlmm 105 0x2008>;
 		goodix,irq-flags = <2>;
 		goodix,panel-max-x = <1080>;
 		goodix,panel-max-y = <2400>;
@@ -117,11 +119,21 @@
 		goodix,config-name = "goodix_cfg_group_spi.bin";
 
 		pinctrl-names = "pmx_ts_active", "pmx_ts_suspend", "pmx_ts_release";
-		pinctrl-0 = <&ts_spi_active>;
-		pinctrl-1 = <&ts_spi_int_suspend &ts_spi_reset_suspend>;
-		pinctrl-2 = <&ts_spi_release>;
+		pinctrl-0 = <&ts_active>;
+		pinctrl-1 = <&ts_int_suspend &ts_reset_suspend>;
+		pinctrl-2 = <&ts_release>;
 
-		qcom,touch-environment = "pvm";
+		goodix,touch-type = "primary";
+		goodix,qts_en;
+
+		qts,trusted-touch-mode = "vm_mode";
+		qts,touch-environment = "pvm";
+		qts,trusted-touch-type = "primary";
+		qts,trusted-touch-spi-irq = <570>;
+		qts,trusted-touch-io-bases = <0x984000>;
+		qts,trusted-touch-io-sizes = <0x1000>;
+		qts,trusted-touch-vm-gpio-list = <&tlmm 10 0 &tlmm 11 0 &tlmm 12 0
+						&tlmm 13 0 &tlmm 95 0 &tlmm 105 0x2008>;
 		panel = <&dsi_vtdr6130_amoled_cmd
 			&dsi_vtdr6130_amoled_120hz_cmd
 			&dsi_vtdr6130_amoled_video
