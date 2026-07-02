@@ -5,56 +5,7 @@
 
 &mdss_mdp {
 	mot_boe_ili97712A_1272x2772_dsc_cmd_v0: qcom,mdss_dsi_mot_boe_ili97712A_1272x2772_dsc_cmd_v0 {
-		qcom,mdss-dsi-panel-name =
-			"mipi_mot_cmd_boe_1272p_dsc_678";
-		qcom,mdss-dsi-panel-type = "dsi_cmd_mode";
-		qcom,mdss-dsi-panel-physical-type = "oled";
-		qcom,mdss-dsi-virtual-channel-id = <0>;
-		qcom,mdss-dsi-stream = <0>;
-		qcom,mdss-dsi-bpp = <30>;
-		qcom,mdss-dsi-color-order = "rgb_swap_rgb";
-		qcom,mdss-dsi-underflow-color = <0xff>;
-		qcom,mdss-dsi-border-color = <0>;
-
-		qcom,dsi-ctrl-num = <0>;
-		qcom,dsi-phy-num = <0>;
-
-		qcom,mdss-dsi-traffic-mode = "non_burst_sync_event";
-		qcom,mdss-dsi-lane-map = "lane_map_0123";
-		qcom,mdss-dsi-bllp-eof-power-mode;
-		qcom,mdss-dsi-bllp-power-mode;
-		qcom,mdss-dsi-lane-0-state;
-		qcom,mdss-dsi-lane-1-state;
-		qcom,mdss-dsi-lane-2-state;
-		qcom,mdss-dsi-lane-3-state;
-		qcom,mdss-dsi-dma-trigger = "trigger_sw";
-		qcom,mdss-dsi-mdp-trigger = "none";
-		qcom,mdss-dsi-reset-sequence = <0 3>, <1 1>, <0 1>, <1 20>;
-		qcom,mdss-dsi-lp11-init;
-		qcom,mdss-pan-physical-width-dimension = <72>;
-		qcom,mdss-pan-physical-height-dimension = <157>;
-
-		qcom,mdss-dsi-tx-eot-append;
-		qcom,mdss-dsi-te-pin-select = <1>;
-		qcom,mdss-dsi-wr-mem-start = <0x2c>;
-		qcom,mdss-dsi-wr-mem-continue = <0x3c>;
-		qcom,mdss-dsi-te-dcs-command = <1>;
-		//qcom,mdss-dsi-te-check-enable;
-		qcom,mdss-dsi-te-using-te-pin;
-
-		//qcom,mdss-dsi-panel-privacy-enabled;
-		qcom,check_pcd;
-		qcom,pcd-reg-read-enabled;
-		qcom,pcd-reg-check-before-read;
-		qcom,mdss-dsi-panel-pcd-reg-read-length = <1>;
-		qcom,mdss-dsi-panel-pcd-reg-mask = <0xFF>;
-		qcom,mdss-dsi-panel-pcd-reg-command = [
-				06 01 00 01 00 00 01 C5];
-		qcom,mdss-dsi-panel-pcd-reg-pass-min = <0x0>;
-		qcom,mdss-dsi-panel-pcd-reg-pass-max = <0x42>;
-		qcom,mdss-dsi-panel-pcd-reg-read-delay-ms = <0>; //150ms delay before read pcd reg per IC req
-		qcom,mdss-dsi-panel-pcd-reg-seq-interval = <30>; //30 seq interval per screen on times
-		qcom,mdss-dsi-panel-pcd-check-time-interval-in-minutes = <480>; //480 minutes check time interval for pcd reg read
+		#include "dsi-panel-mot-boe-ili97712A-1272x2772-dsc-cmd-common.dtsi"
 
 		qcom,mdss-dsi-display-timings {
 			timing@0 {
