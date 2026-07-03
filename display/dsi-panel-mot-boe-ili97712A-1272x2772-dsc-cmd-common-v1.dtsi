@@ -771,7 +771,7 @@
 
 			timing@5 {
 				cell-index = <5>;
-				qcom,mdss-dsi-panel-framerate = <120>; /* Actually 1 hz*/
+				qcom,mdss-dsi-panel-framerate = <119>; /* Actually 1 hz*/
 				qcom,mdss-dsi-panel-width = <1272>;
 				qcom,mdss-dsi-panel-height = <2772>;
 				qcom,mdss-dsi-h-front-porch = <12>;
@@ -785,7 +785,7 @@
 				qcom,mdss-dsi-h-right-border = <0>;
 				qcom,mdss-dsi-v-top-border = <0>;
 				qcom,mdss-dsi-v-bottom-border = <0>;
-				qcom,mdss-dsi-panel-jitter = <0x4 0x1>;
+				qcom,mdss-dsi-panel-jitter = <0xA 0x1>;
 				qcom,mdss-mdp-transfer-time-us = <7933>;
 				qcom,mdss-dsi-timing-switch-command = [
 				39 01 00 00 00 00 04 FF 5A A5 00
