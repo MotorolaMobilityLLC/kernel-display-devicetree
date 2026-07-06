@@ -101,6 +101,17 @@ qcom,dsi-select-clocks = "pll_byte_clk0", "pll_dsi_clk0";
 	qcom,switch-active-timing-list = <60>;
 	qcom,switch-delay-list = <17>;*/
 
+        /* Temperature compensation configuration */
+        qcom,mdss-dsi-temp-comp-enabled;
+        qcom,mdss-dsi-temp-comp-tz-name = "lcd-therm";
+        qcom,mdss-dsi-temp-bins = <45 40 35 30 25 20 15 10 5 0 5 10>;
+        qcom,mdss-dsi-temp-comp-command = [
+                39 01 00 00 00 00 04 FF 5A A5 7E
+                39 01 00 00 00 00 02 86 69
+                39 01 00 00 00 00 04 FF 5A A5 00
+        ];
+        qcom,mdss-dsi-temp-comp-cmds = [7D 78 73 6E 69 64 5F 5A 55 50 4B 46];
+
 	qcom,mdss-dsi-display-timings {
 		timing@0 { //120
 			qcom,framerate-group-no-duplicated;
