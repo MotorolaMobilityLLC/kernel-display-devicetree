@@ -7,6 +7,7 @@
 #include "dsi-panel-nt37801-dsc-wqhd-plus-sim.dtsi"
 #include "dsi-panel-mot-boe-ili97712A-1272x2772-dsc-cmd-common-v0.dtsi"
 #include "dsi-panel-mot-boe-ili97712A-1272x2772-dsc-cmd-common-v1.dtsi"
+#include "dsi-panel-mot-boe-ili97712A-1272x2772-dsc-cmd-common-v2.dtsi"
 
 &soc {
 	dsi_panel_pwr_supply_main: dsi_panel_pwr_supply_main {
@@ -137,6 +138,10 @@
 	#include "art-sde-display-wukong-boe-common.dtsi"
 };
 
+&mot_boe_ili97712A_1272x2772_dsc_cmd_v2 {
+	#include "art-sde-display-wukong-boe-common.dtsi"
+};
+
 &mot_boe_ili97712A_1272x2772_dsc_cmd_v0 {
 	#include "art-sde-display-wukong-boe-common.dtsi"
 };
@@ -172,13 +177,15 @@
 	goodix-berlin@0 {
 		panel = <
 			&mot_boe_ili97712A_1272x2772_dsc_cmd_v0
-			&mot_boe_ili97712A_1272x2772_dsc_cmd_v1>;
+			&mot_boe_ili97712A_1272x2772_dsc_cmd_v1
+			&mot_boe_ili97712A_1272x2772_dsc_cmd_v2>;
 	};
 };
 
 &battery_charger {
 	qcom,display-panels = <
 			&mot_boe_ili97712A_1272x2772_dsc_cmd_v0
-			&mot_boe_ili97712A_1272x2772_dsc_cmd_v1>;
+			&mot_boe_ili97712A_1272x2772_dsc_cmd_v1
+			&mot_boe_ili97712A_1272x2772_dsc_cmd_v2>;
 };
 
