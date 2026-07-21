@@ -54,7 +54,7 @@
 		qcom,mdss-dsi-panel-pcd-reg-read-delay-ms = <0>; //150ms delay before read pcd reg per IC req
 		qcom,mdss-dsi-panel-pcd-reg-seq-interval = <30>; //30 seq interval per screen on times
 		qcom,mdss-dsi-panel-pcd-check-time-interval-in-minutes = <480>; //480 minutes check time interval for pcd reg read
-
+		qcom,mdss-dsi-shared-cmd-buf-page-size = <12>;
 		qcom,mdss-dsi-display-timings {
 			timing@0 {
 				cell-index = <0>;
@@ -201,23 +201,34 @@
 				qcom,mdss-dsi-panel-jitter = <0x4 0x1>;
 				qcom,mdss-mdp-transfer-time-us = <7933>;
 				qcom,mdss-dsi-timing-switch-command = [
+				39 01 00 00 00 00 04 FF 5A A5 08                          //cmq
+				39 01 00 00 00 00 02 98 02                             //cmq
+				39 01 00 00 00 00 04 FF 5A A5 4F                          //cmq
+				39 01 00 00 00 00 02 81 06                          //cmq
+				39 01 00 00 00 00 02 88 78                            //cmq
 				39 01 00 00 00 00 04 FF 5A A5 00
 				39 01 00 00 00 00 02 D0 00
 				39 01 00 00 00 00 04 FF 5A A5 2D
 				39 01 00 00 00 00 03 83 01 00
-				39 01 00 00 00 00 02 F2 01
+				39 01 00 00 00 00 02 F2 01   //TE 60HZ
+				39 01 00 00 00 00 02 CD 01 //dimming disable  21 EN
+				39 01 00 00 00 00 02 97 01
+				39 01 00 00 00 00 03 98 00 00
+				39 01 00 00 00 00 03 99 01 00
+				39 01 00 00 00 00 04 FF 5A A5 24
+				39 01 00 00 00 00 03 85 31 00 //dimming disable
+				39 01 00 00 00 00 03 86 31 00 //dimming disable
+				39 01 00 00 00 00 04 FF 5A A5 4F
+				39 01 00 00 00 00 02 8A 78                                            //cmq
 				39 01 00 00 00 00 04 FF 5A A5 2D
-				39 01 00 00 00 00 02 CD 01
 				39 01 00 00 00 00 02 97 00
 				39 01 00 00 00 00 03 98 01 00
-				39 01 00 00 00 00 04 FF 5A A5 24
-				39 01 00 00 00 00 03 85 31 00
-				39 01 00 00 00 00 03 86 31 00
-				39 01 00 00 00 00 04 FF 5A A5 76
-				39 01 00 00 00 00 02 80 A9
-				39 01 00 00 00 00 02 81 15
-				39 01 00 00 00 00 04 A8 00 24 0C
-				39 01 00 00 00 00 04 FF 5A A5 00
+				39 01 00 00 00 00 04 FF 5A A5 08                          //cmq
+				39 01 00 00 00 00 02 98 A6                          //cmq
+				39 01 00 00 00 00 04 FF 5A A5 00                          //cmq
+				39 01 00 00 00 00 02 00 00                          //cmq
+				39 01 00 00 00 00 04 FF 5A A5 4F                          //cmq
+				39 01 00 00 00 00 02 8B 78                          //cmq
 				];
 
 				qcom,mdss-dsi-off-command = [
