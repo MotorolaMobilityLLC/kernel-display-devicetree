@@ -16,5 +16,6 @@
 	compatible = "qcom,art-mtp", "qcom,art", "qcom,artp-mtp", "qcom,artp",
 			"qcom,mtp";
 	qcom,msm-id = <707 0x10000>, <707 0x20000>, <708 0x10000>, <708 0x20000>;
-	qcom,board-id = <0x41 9100>, <(WUKONG_RADIO_NA << 8 | 0x41) 9100>;
+	qcom,board-id = <0x41 0x9100>, <(WUKONG_RADIO_NA << 8 | 0x41) 0x9100>,
+                    <0x41 0xB200>, <(WUKONG_RADIO_NA << 8 | 0x41) 0xB200>;
 };
