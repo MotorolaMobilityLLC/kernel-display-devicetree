@@ -118,54 +118,54 @@ qcom,dsi-select-clocks = "pll_byte_clk0", "pll_dsi_clk0";
 		timing@0 { //120
 			qcom,framerate-group-no-duplicated;
 			qcom,framerate-group-120hz-based;
-			qcom,mdss-dsi-panel-clockrate = <970000000>;
+			qcom,mdss-dsi-panel-clockrate = <1130000000>;
 			qcom,display-topology = <2 2 1>;
 			qcom,default-topology-index = <0>;
-			qcom,mdss-dsi-panel-phy-timings = [00 21 08 08 19 16 09
-							08 09 02 04 00 1C 0D];
+			qcom,mdss-dsi-panel-phy-timings = [00 25 0A 0A 1B 18 0A
+							0A 0A 02 04 00 1F 0F];
 		};
 		timing@1 {//90hz
 			qcom,framerate-group-no-duplicated;
 			qcom,framerate-group-90hz-based;
-			qcom,mdss-dsi-panel-clockrate = <970000000>;
+			qcom,mdss-dsi-panel-clockrate = <1130000000>;
 			qcom,display-topology = <2 2 1>;
 			qcom,default-topology-index = <0>;
-			qcom,mdss-dsi-panel-phy-timings = [00 21 08 08 19 16 09
-							08 09 02 04 00 1C 0D];
+			qcom,mdss-dsi-panel-phy-timings = [00 25 0A 0A 1B 18 0A
+							0A 0A 02 04 00 1F 0F];
 		};
 		timing@2 {//60hz
 			qcom,framerate-group-no-duplicated;
 			qcom,framerate-group-120hz-based;
-			qcom,mdss-dsi-panel-clockrate = <970000000>;
+			qcom,mdss-dsi-panel-clockrate = <1130000000>;
 			qcom,display-topology = <2 2 1>;
 			qcom,default-topology-index = <0>;
-			qcom,mdss-dsi-panel-phy-timings = [00 21 08 08 19 16 09
-							08 09 02 04 00 1C 0D];
+			qcom,mdss-dsi-panel-phy-timings = [00 25 0A 0A 1B 18 0A
+							0A 0A 02 04 00 1F 0F];
 		};
 		timing@3 { //30
 			qcom,framerate-group-no-duplicated;
 			qcom,framerate-group-120hz-based;
-			qcom,mdss-dsi-panel-clockrate = <970000000>;
+			qcom,mdss-dsi-panel-clockrate = <1130000000>;
 			qcom,display-topology = <2 2 1>;
 			qcom,default-topology-index = <0>;
-			qcom,mdss-dsi-panel-phy-timings = [00 21 08 08 19 16 09
-							08 09 02 04 00 1C 0D];
+			qcom,mdss-dsi-panel-phy-timings = [00 25 0A 0A 1B 18 0A
+							0A 0A 02 04 00 1F 0F];
 		};
 		timing@4 { //24
 			qcom,framerate-group-no-duplicated;
 			qcom,framerate-group-120hz-based;
-			qcom,mdss-dsi-panel-clockrate = <970000000>;
+			qcom,mdss-dsi-panel-clockrate = <1130000000>;
 			qcom,display-topology = <2 2 1>;
 			qcom,default-topology-index = <0>;
-			qcom,mdss-dsi-panel-phy-timings = [00 21 08 08 19 16 09
-							08 09 02 04 00 1C 0D];
+			qcom,mdss-dsi-panel-phy-timings = [00 25 0A 0A 1B 18 0A
+							0A 0A 02 04 00 1F 0F];
 		};
 		timing@5 { //1 independent
 			qcom,framerate-group-special-idle-1hz;
-			qcom,mdss-dsi-panel-clockrate = <970000000>;
+			qcom,mdss-dsi-panel-clockrate = <1130000000>;
 			qcom,display-topology = <2 2 1>;
 			qcom,default-topology-index = <0>;
-			qcom,mdss-dsi-panel-phy-timings = [00 21 08 08 19 16 09
-							08 09 02 04 00 1C 0D];
+			qcom,mdss-dsi-panel-phy-timings = [00 25 0A 0A 1B 18 0A
+							0A 0A 02 04 00 1F 0F];
 		};
 	};

@@ -73,7 +73,7 @@
 				qcom,mdss-dsi-v-top-border = <0>;
 				qcom,mdss-dsi-v-bottom-border = <0>;
 				qcom,mdss-dsi-panel-jitter = <0x4 0x1>;
-
+				qcom,mdss-mdp-transfer-time-us = <6833>;
 				qcom,mdss-dsi-timing-switch-command = [
 				39 01 00 00 00 00 04 FF 5A A5 00
 				39 01 00 00 00 00 02 D0 00
@@ -137,7 +137,7 @@
 				qcom,mdss-dsi-v-top-border = <0>;
 				qcom,mdss-dsi-v-bottom-border = <0>;
 				qcom,mdss-dsi-panel-jitter = <0x4 0x1>;
-				qcom,mdss-mdp-transfer-time-us = <7933>;
+				qcom,mdss-mdp-transfer-time-us = <6833>;
 				qcom,mdss-dsi-timing-switch-command = [
 				39 01 00 00 00 00 04 FF 5A A5 00
 				39 01 00 00 00 00 02 D0 01
@@ -199,7 +199,7 @@
 				qcom,mdss-dsi-v-top-border = <0>;
 				qcom,mdss-dsi-v-bottom-border = <0>;
 				qcom,mdss-dsi-panel-jitter = <0x4 0x1>;
-				qcom,mdss-mdp-transfer-time-us = <7933>;
+				qcom,mdss-mdp-transfer-time-us = <6833>;
 				qcom,mdss-dsi-timing-switch-command = [
 				39 01 00 00 00 00 04 FF 5A A5 08                          //cmq
 				39 01 00 00 00 00 02 98 02                             //cmq
@@ -274,7 +274,7 @@
 				qcom,mdss-dsi-v-top-border = <0>;
 				qcom,mdss-dsi-v-bottom-border = <0>;
 				qcom,mdss-dsi-panel-jitter = <0x4 0x1>;
-				qcom,mdss-mdp-transfer-time-us = <7933>;
+				qcom,mdss-mdp-transfer-time-us = <6833>;
 				qcom,mdss-dsi-timing-switch-command = [
 				39 01 00 00 00 00 04 FF 5A A5 08
 				39 01 00 00 00 00 02 98 02
@@ -357,7 +357,7 @@
 				qcom,mdss-dsi-v-top-border = <0>;
 				qcom,mdss-dsi-v-bottom-border = <0>;
 				qcom,mdss-dsi-panel-jitter = <0x4 0x1>;
-				qcom,mdss-mdp-transfer-time-us = <7933>;
+				qcom,mdss-mdp-transfer-time-us = <6833>;
 				qcom,mdss-dsi-timing-switch-command = [
 				39 01 00 00 00 00 04 FF 5A A5 08
 				39 01 00 00 00 00 02 98 02
@@ -440,7 +440,7 @@
 				qcom,mdss-dsi-v-top-border = <0>;
 				qcom,mdss-dsi-v-bottom-border = <0>;
 				qcom,mdss-dsi-panel-jitter = <0xA 0x1>;
-				qcom,mdss-mdp-transfer-time-us = <7933>;
+				qcom,mdss-mdp-transfer-time-us = <6833>;
 				qcom,mdss-dsi-timing-switch-command = [
 				39 01 00 00 00 00 04 FF 5A A5 00
 				39 01 00 00 00 00 02 D0 00
@@ -507,6 +507,10 @@
 	39 01 00 00 00 00 64 81 00 00 00 00 00 12 00 00 AB 30 80 0A D4 04 F8 00 16 02 7C 02 7C 02 00 02 59 00 20 02 2E 00 08 00 0D 04 F4 03 ED 18 00 10 F0 07 10 20 00 06 0F 0F 33 0E 1C 2A 38 46 54 62 69 70 77 79 7B 7D 7E 02 02 22 00 2A 40 2A BE 3A FC 3A FA 3A F8 3B 38 3B 78 3B B6 4B B6 4B F4 4B F4 6C 34 84 74 00 00 00 00 00 00
 
 #define BOE_ILI97712A_FUNC5_BASIC_ON \
+	39 01 00 00 00 00 04 FF 5A A5 2D \
+	39 01 00 00 00 00 02 CE 55 \
+	39 01 00 00 00 00 04 EC 01 FF FF \
+	39 01 00 00 00 00 03 ED 55 00 \
 	39 01 00 00 00 00 04 FF 5A A5 08 \
 	39 01 00 00 00 00 02 BE 00 \
 	39 01 00 00 00 00 02 C8 62 \
@@ -518,7 +522,6 @@
 	39 01 00 00 00 00 02 BA 80 \
 	39 01 00 00 00 00 04 FF 5A A5 00 \
 	39 01 00 00 00 00 02 B9 01 \
-	39 01 00 00 00 00 02 D0 00 \
 	39 01 00 00 00 00 02 D1 04 \
 	39 01 00 00 00 00 04 FF 5A A5 00 \
 	39 01 00 00 00 00 02 35 00 \
