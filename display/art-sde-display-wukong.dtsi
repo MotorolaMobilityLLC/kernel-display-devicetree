@@ -146,6 +146,8 @@
 	#include "art-sde-display-wukong-boe-common.dtsi"
 };
 &dsi_nt37801_amoled_sim {
+	qcom,mdss-dsi-panel-name =
+		"dsi_nt37801_amoled_sim";
 	qcom,panel-supply-entries = <&dsi_panel_pwr_supply_main>;
 	//qcom,panel-sec-supply-entries = <&dsi_panel_pwr_supply>;
 	qcom,mdss-dsi-bl-pmic-control-type = "bl_ctrl_dcs";
