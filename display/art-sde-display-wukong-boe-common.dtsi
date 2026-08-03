@@ -34,45 +34,21 @@ qcom,dsi-select-clocks = "pll_byte_clk0", "pll_dsi_clk0";
 
 	qcom,mdss-dsi-hbm-off-command = [
 		39 01 00 00 00 00 04 FF 5A A5 76
+		39 01 00 00 00 00 02 81 15
 		39 01 00 00 00 00 02 80 09
 		39 01 00 00 00 00 04 FF 5A A5 00
+		39 01 00 00 00 00 02 B4 00
 	];
 	qcom,mdss-dsi-hbm-off-command-state = "dsi_hs_mode";
 	qcom,mdss-dsi-hbm-on-command = [
 		39 01 00 00 00 00 04 FF 5A A5 76
-		39 01 00 00 00 00 02 80 29
+		39 01 00 00 00 00 02 81 01
+		39 01 00 00 00 00 02 80 A9
 		39 01 00 00 00 00 04 FF 5A A5 00
+		39 01 00 00 00 00 02 B4 10
 		39 01 00 00 00 00 03 51 3F FC
 	];
 	qcom,mdss-dsi-hbm-on-command-state = "dsi_hs_mode";
-
-	qcom,mdss-dsi-color-vbt-command = [
-		39 01 00 00 00 00 04 FF 5A A5 76
-		39 01 00 00 00 00 02 80 09
-		39 01 00 00 00 00 04 FF 5A A5 00
-	];
-	qcom,mdss-dsi-color-vbt-command-state = "dsi_hs_mode";
-
-	qcom,mdss-dsi-color-std-command = [
-		39 01 00 00 00 00 04 FF 5A A5 76
-		39 01 00 00 00 00 02 80 09
-		39 01 00 00 00 00 04 FF 5A A5 00
-	];
-	qcom,mdss-dsi-color-std-command-state = "dsi_hs_mode";
-
-	qcom,mdss-dsi-color-game-command = [
-		39 01 00 00 00 00 04 FF 5A A5 76
-		39 01 00 00 00 00 02 80 29
-		39 01 00 00 00 00 04 FF 5A A5 00
-	];
-	qcom,mdss-dsi-color-game-command-state = "dsi_hs_mode";
-
-	qcom,mdss-dsi-color-none-command = [
-		39 01 00 00 00 00 04 FF 5A A5 76
-		39 01 00 00 00 00 02 80 09
-		39 01 00 00 00 00 04 FF 5A A5 00
-	];
-	qcom,mdss-dsi-color-none-command-state = "dsi_hs_mode";
 
 	qcom,apl-enabled;
 	qcom,apl-scenarios = "als","game", "video";
@@ -80,12 +56,18 @@ qcom,dsi-select-clocks = "pll_byte_clk0", "pll_dsi_clk0";
 	//qcom,mdss-dsi-panel-APL-FUNC-ID = <0>;
 	qcom,mdss-dsi-panel-apl-on-command = [
 		39 01 00 00 00 00 04 FF 5A A5 76
-		39 01 00 00 00 00 02 80 29
-		39 01 00 00 00 00 04 FF 5A A5 00];
+		39 01 00 00 00 00 02 81 01
+		39 01 00 00 00 00 02 80 A9
+		39 01 00 00 00 00 04 FF 5A A5 00
+		39 01 00 00 00 00 02 B4 10
+		];
 	qcom,mdss-dsi-panel-apl-off-command = [
 		39 01 00 00 00 00 04 FF 5A A5 76
+		39 01 00 00 00 00 02 81 15
 		39 01 00 00 00 00 02 80 09
-		39 01 00 00 00 00 04 FF 5A A5 00];
+		39 01 00 00 00 00 04 FF 5A A5 00
+		39 01 00 00 00 00 02 B4 00
+		];
 
 	/*qcom,odc-enabled;
 	qcom,mdss-dsi-panel-ODC-THRESHOLD-BL = <1920>;
