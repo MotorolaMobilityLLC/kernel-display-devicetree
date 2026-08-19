@@ -65,6 +65,12 @@ dtbo-$(CONFIG_ARCH_COAST) += display/coast-sde.dtbo \
 		display/coast-sde-display-mtp-overlay.dtbo \
 		display/coast-sde-display-qrd-overlay.dtbo \
 		display/coast-sde-display-rcm-overlay.dtbo
+else
+dtbo-$(CONFIG_ARCH_COAST) += display/trustedvm-coast-sde-display-atp-overlay.dtbo \
+		display/trustedvm-coast-sde-display-cdp-overlay.dtbo \
+		display/trustedvm-coast-sde-display-mtp-overlay.dtbo \
+		display/trustedvm-coast-sde-display-qrd-overlay.dtbo \
+		display/trustedvm-coast-sde-display-rcm-overlay.dtbo
 endif
 
 ifneq ($(CONFIG_ARCH_QTI_VM), y)
@@ -184,7 +190,8 @@ dtbo-$(CONFIG_ARCH_BOURTZI) += display/bourtzi-sde.dtbo \
 		display/bourtzi-sde-display-cdp-amoled-overlay.dtbo \
 		display/bourtzi-sde-display-atp-amoled-overlay.dtbo \
 		display/bourtzi-sde-display-rcm-amoled-overlay.dtbo \
-		display/bourtzi-sde-display-qrd-amoled-overlay.dtbo
+		display/bourtzi-sde-display-qrd-amoled-overlay.dtbo \
+		display/bourtzi-sde-display-rcm-lcd-overlay.dtbo
 else
 dtbo-$(CONFIG_ARCH_BOURTZI) += display/trustedvm-bourtzi-sde-display-mtp-amoled-overlay.dtbo \
 		display/trustedvm-bourtzi-sde-display-qrd-amoled-overlay.dtbo
@@ -285,7 +292,8 @@ ifneq ($(CONFIG_ARCH_QTI_VM), y)
 			display/seraph-sde-display-idp-overlay.dtbo \
 			display/seraph-sde-display-idp-no-display-overlay.dtbo \
 			display/seraph-sde-display-rumi-overlay.dtbo \
-			display/seraphp-sde-display-qar-overlay.dtbo
+			display/seraphp-sde-display-qar-overlay.dtbo \
+			display/seraphp-sde-display-qar-v2-overlay.dtbo
 		endif
 endif
 
