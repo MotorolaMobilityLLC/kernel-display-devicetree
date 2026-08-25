@@ -8,6 +8,7 @@
 #include "dsi-panel-mot-boe-ili97712A-1272x2772-dsc-cmd-common-v0.dtsi"
 #include "dsi-panel-mot-boe-ili97712A-1272x2772-dsc-cmd-common-v1.dtsi"
 #include "dsi-panel-mot-boe-ili97712A-1272x2772-dsc-cmd-common-v2.dtsi"
+#include "dsi-panel-mot-boe-ili97712A-1272x2772-dsc-cmd-common-v3.dtsi"
 
 &soc {
 	dsi_panel_pwr_supply_main: dsi_panel_pwr_supply_main {
@@ -142,6 +143,10 @@
 	#include "art-sde-display-wukong-boe-common.dtsi"
 };
 
+&mot_boe_ili97712A_1272x2772_dsc_cmd_v3 {
+	#include "art-sde-display-wukong-boe-common.dtsi"
+};
+
 &mot_boe_ili97712A_1272x2772_dsc_cmd_v0 {
 	#include "art-sde-display-wukong-boe-common.dtsi"
 };
@@ -180,7 +185,8 @@
 		panel = <
 			&mot_boe_ili97712A_1272x2772_dsc_cmd_v0
 			&mot_boe_ili97712A_1272x2772_dsc_cmd_v1
-			&mot_boe_ili97712A_1272x2772_dsc_cmd_v2>;
+			&mot_boe_ili97712A_1272x2772_dsc_cmd_v2
+			&mot_boe_ili97712A_1272x2772_dsc_cmd_v3>;
 	};
 };
 
@@ -188,6 +194,7 @@
 	qcom,display-panels = <
 			&mot_boe_ili97712A_1272x2772_dsc_cmd_v0
 			&mot_boe_ili97712A_1272x2772_dsc_cmd_v1
-			&mot_boe_ili97712A_1272x2772_dsc_cmd_v2>;
+			&mot_boe_ili97712A_1272x2772_dsc_cmd_v2
+			&mot_boe_ili97712A_1272x2772_dsc_cmd_v3>;
 };
 
