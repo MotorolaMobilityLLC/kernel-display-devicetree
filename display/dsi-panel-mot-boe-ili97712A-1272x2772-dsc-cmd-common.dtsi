@@ -98,7 +98,7 @@
 				qcom,mdss-dsi-on-command-state = "dsi_lp_mode";
 				qcom,mdss-dsi-off-command-state = "dsi_hs_mode";
 				qcom,mdss-dsi-timing-switch-command-state =
-					"dsi_lp_mode";
+					"dsi_hs_mode";
 				qcom,mdss-dsi-h-sync-pulse = <0>;
 				qcom,compression-mode = "dsc";
 				qcom,mdss-dsc-version = <0x12>;
@@ -161,7 +161,7 @@
 				qcom,mdss-dsi-on-command-state = "dsi_lp_mode";
 				qcom,mdss-dsi-off-command-state = "dsi_hs_mode";
 				qcom,mdss-dsi-timing-switch-command-state =
-					"dsi_lp_mode";
+					"dsi_hs_mode";
 				qcom,mdss-dsi-h-sync-pulse = <0>;
 				qcom,compression-mode = "dsc";
 				qcom,mdss-dsc-version = <0x12>;
@@ -224,7 +224,7 @@
 				qcom,mdss-dsi-on-command-state = "dsi_lp_mode";
 				qcom,mdss-dsi-off-command-state = "dsi_hs_mode";
 				qcom,mdss-dsi-timing-switch-command-state =
-					"dsi_lp_mode";
+					"dsi_hs_mode";
 				qcom,mdss-dsi-h-sync-pulse = <0>;
 				qcom,compression-mode = "dsc";
 				qcom,mdss-dsc-version = <0x12>;
@@ -286,7 +286,7 @@
 				qcom,mdss-dsi-on-command-state = "dsi_lp_mode";
 				qcom,mdss-dsi-off-command-state = "dsi_hs_mode";
 				qcom,mdss-dsi-timing-switch-command-state =
-					"dsi_lp_mode";
+					"dsi_hs_mode";
 				qcom,mdss-dsi-h-sync-pulse = <0>;
 				qcom,compression-mode = "dsc";
 				qcom,mdss-dsc-version = <0x12>;
@@ -349,7 +349,7 @@
 				qcom,mdss-dsi-on-command-state = "dsi_lp_mode";
 				qcom,mdss-dsi-off-command-state = "dsi_hs_mode";
 				qcom,mdss-dsi-timing-switch-command-state =
-					"dsi_lp_mode";
+					"dsi_hs_mode";
 				qcom,mdss-dsi-h-sync-pulse = <0>;
 				qcom,compression-mode = "dsc";
 				qcom,mdss-dsc-version = <0x12>;
@@ -397,7 +397,7 @@
 				qcom,mdss-dsi-on-command-state = "dsi_lp_mode";
 				qcom,mdss-dsi-off-command-state = "dsi_hs_mode";
 				qcom,mdss-dsi-timing-switch-command-state =
-					"dsi_lp_mode";
+					"dsi_hs_mode";
 				qcom,mdss-dsi-h-sync-pulse = <0>;
 				qcom,compression-mode = "dsc";
 				qcom,mdss-dsc-version = <0x12>;
@@ -420,88 +420,88 @@
 		};
 
 #define BOE_ILI97712A_FUNC2_PCD_ON \
-	39 01 00 00 00 00 04 FF 5A A5 03 \
-	39 01 00 00 00 00 02 BD 11 \
-	39 01 00 00 00 00 02 BB 46 \
-	39 01 00 00 00 00 04 FF 5A A5 1C \
-	39 01 00 00 00 00 02 D3 41 \
-	39 01 00 00 00 00 04 FF 5A A5 20 \
-	39 01 00 00 00 00 02 D7 0F
+	39 00 00 40 00 00 04 FF 5A A5 03 \
+	39 00 00 40 00 00 02 BD 11 \
+	39 00 00 40 00 00 02 BB 46 \
+	39 00 00 40 00 00 04 FF 5A A5 1C \
+	39 00 00 40 00 00 02 D3 41 \
+	39 00 00 40 00 00 04 FF 5A A5 20 \
+	39 00 00 40 00 00 02 D7 0F
 
 #define BOE_ILI97712A_FUNC3_DSC_ON \
-	39 01 00 00 00 00 04 FF 5A A5 07 \
-	39 01 00 00 00 00 02 8A 01 \
-	39 01 00 00 00 00 04 8B A0 00 1E \
-	39 01 00 00 00 00 64 81 00 00 00 00 00 12 00 00 AB 30 80 0A D4 04 F8 00 16 02 7C 02 7C 02 00 02 59 00 20 02 2E 00 08 00 0D 04 F4 03 ED 18 00 10 F0 07 10 20 00 06 0F 0F 33 0E 1C 2A 38 46 54 62 69 70 77 79 7B 7D 7E 02 02 22 00 2A 40 2A BE 3A FC 3A FA 3A F8 3B 38 3B 78 3B B6 4B B6 4B F4 4B F4 6C 34 84 74 00 00 00 00 00 00
+	39 00 00 40 00 00 04 FF 5A A5 07 \
+	39 00 00 40 00 00 02 8A 01 \
+	39 00 00 40 00 00 04 8B A0 00 1E \
+	39 00 00 40 00 00 64 81 00 00 00 00 00 12 00 00 AB 30 80 0A D4 04 F8 00 16 02 7C 02 7C 02 00 02 59 00 20 02 2E 00 08 00 0D 04 F4 03 ED 18 00 10 F0 07 10 20 00 06 0F 0F 33 0E 1C 2A 38 46 54 62 69 70 77 79 7B 7D 7E 02 02 22 00 2A 40 2A BE 3A FC 3A FA 3A F8 3B 38 3B 78 3B B6 4B B6 4B F4 4B F4 6C 34 84 74 00 00 00 00 00 00
 
 #define BOE_ILI97712A_FUNC5_BASIC_ON \
-	39 01 00 00 00 00 04 FF 5A A5 76 \
-	39 01 00 00 00 00 02 80 09 \
-	39 01 00 00 00 00 04 85 0A 00 80 \
-	39 01 00 00 00 00 10 92 AA 05 61 61 EA AA EA EA EA EA AA EA EA EA EA \
-	39 01 00 00 00 00 10 8B AA 05 61 61 EA AA EA EA EA EA AA EA EA EA EA \
-	39 01 00 00 00 00 10 8F AA 05 61 61 EA AA EA EA EA EA AA EA EA EA EA \
-	39 01 00 00 00 00 10 90 FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF \
-	39 01 00 00 00 00 10 91 FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF \
-	39 01 00 00 00 00 02 81 01 \
-	39 01 00 00 00 00 02 88 8E \
-	39 01 00 00 00 00 06 A8 11 22 00 00 00 \
-	39 01 00 00 00 00 03 A1 80 00 \
-	39 01 00 00 00 00 04 FF 5A A5 00 \
-	39 01 00 00 00 00 02 B4 00 \
-	39 01 00 00 00 00 04 FF 5A A5 03 \
-	39 01 00 00 00 00 02 BD 11 \
-	39 01 00 00 00 00 02 BB 46 \
-	39 01 00 00 00 00 04 FF 5A A5 1C \
-	39 01 00 00 00 00 02 D3 41 \
-	39 01 00 00 00 00 04 FF 5A A5 20 \
-	39 01 00 00 00 00 02 D7 0F \
-	39 01 00 00 00 00 04 FF 5A A5 2D \
-	39 01 00 00 00 00 02 CE 55 \
-	39 01 00 00 00 00 02 DE 55 \
-	39 01 00 00 00 00 04 FF 5A A5 2D \
-	39 01 00 00 00 00 02 CE 55 \
-	39 01 00 00 00 00 04 EC 01 FF FF \
-	39 01 00 00 00 00 03 ED 55 00 \
-	39 01 00 00 00 00 04 FF 5A A5 08 \
-	39 01 00 00 00 00 02 BE 00 \
-	39 01 00 00 00 00 02 C8 62 \
-	39 01 00 00 00 00 04 FF 5A A5 21 \
-	39 01 00 00 00 00 02 A4 38 \
-	39 01 00 00 00 00 04 FF 5A A5 58 \
-	39 01 00 00 00 00 02 FF 00 \
-	39 01 00 00 00 00 04 FF 5A A5 7D \
-	39 01 00 00 00 00 02 BA 80 \
-	39 01 00 00 00 00 04 FF 5A A5 00 \
-	39 01 00 00 00 00 02 B9 01 \
-	39 01 00 00 00 00 02 D1 04 \
-	39 01 00 00 00 00 04 FF 5A A5 00 \
-	39 01 00 00 00 00 02 35 00 \
-	39 01 00 00 00 00 02 53 20 \
-	39 01 00 00 00 00 05 51 00 00 00 00 \
-	39 01 00 00 00 00 04 FF 5A A5 51 \
-	39 01 00 00 00 00 07 91 16 16 32 1A 22 22 \
-	39 01 00 00 00 00 07 D5 A4 17 E8 17 11 10
+	39 00 00 40 00 00 04 FF 5A A5 76 \
+	39 00 00 40 00 00 02 80 09 \
+	39 00 00 40 00 00 04 85 0A 00 80 \
+	39 00 00 40 00 00 10 92 AA 05 61 61 EA AA EA EA EA EA AA EA EA EA EA \
+	39 00 00 40 00 00 10 8B AA 05 61 61 EA AA EA EA EA EA AA EA EA EA EA \
+	39 00 00 40 00 00 10 8F AA 05 61 61 EA AA EA EA EA EA AA EA EA EA EA \
+	39 00 00 40 00 00 10 90 FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF \
+	39 00 00 40 00 00 10 91 FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF \
+	39 00 00 40 00 00 02 81 01 \
+	39 00 00 40 00 00 02 88 8E \
+	39 00 00 40 00 00 06 A8 11 22 00 00 00 \
+	39 00 00 40 00 00 03 A1 80 00 \
+	39 00 00 40 00 00 04 FF 5A A5 00 \
+	39 00 00 40 00 00 02 B4 00 \
+	39 00 00 40 00 00 04 FF 5A A5 03 \
+	39 00 00 40 00 00 02 BD 11 \
+	39 00 00 40 00 00 02 BB 46 \
+	39 00 00 40 00 00 04 FF 5A A5 1C \
+	39 00 00 40 00 00 02 D3 41 \
+	39 00 00 40 00 00 04 FF 5A A5 20 \
+	39 00 00 40 00 00 02 D7 0F \
+	39 00 00 40 00 00 04 FF 5A A5 2D \
+	39 00 00 40 00 00 02 CE 55 \
+	39 00 00 40 00 00 02 DE 55 \
+	39 00 00 40 00 00 04 FF 5A A5 2D \
+	39 00 00 40 00 00 02 CE 55 \
+	39 00 00 40 00 00 04 EC 01 FF FF \
+	39 00 00 40 00 00 03 ED 55 00 \
+	39 00 00 40 00 00 04 FF 5A A5 08 \
+	39 00 00 40 00 00 02 BE 00 \
+	39 00 00 40 00 00 02 C8 62 \
+	39 00 00 40 00 00 04 FF 5A A5 21 \
+	39 00 00 40 00 00 02 A4 38 \
+	39 00 00 40 00 00 04 FF 5A A5 58 \
+	39 00 00 40 00 00 02 FF 00 \
+	39 00 00 40 00 00 04 FF 5A A5 7D \
+	39 00 00 40 00 00 02 BA 80 \
+	39 00 00 40 00 00 04 FF 5A A5 00 \
+	39 00 00 40 00 00 02 B9 01 \
+	39 00 00 40 00 00 02 D1 04 \
+	39 00 00 40 00 00 04 FF 5A A5 00 \
+	39 00 00 40 00 00 02 35 00 \
+	39 00 00 40 00 00 02 53 20 \
+	39 00 00 40 00 00 05 51 00 00 00 00 \
+	39 00 00 40 00 00 04 FF 5A A5 51 \
+	39 00 00 40 00 00 07 91 16 16 32 1A 22 22 \
+	39 00 00 40 00 00 07 D5 A4 17 E8 17 11 10
 
 #define BOE_ILI97712A_FUNC6_ESD_ON \
-	39 01 00 00 00 00 04 FF 5A A5 06 \
-	39 01 00 00 00 00 02 C6 81 \
-	39 01 00 00 00 00 04 FF 5A A5 08 \
-	39 01 00 00 00 00 02 D7 00 \
-	39 01 00 00 00 00 04 FF 5A A5 08 \
-	39 01 00 00 00 00 09 ED FF FF FF FF FF FF FF FF \
-	39 01 00 00 00 00 09 EE FF FF FF FF FF FF FF FE \
-	39 01 00 00 00 00 04 FF 5A A5 08 \
-	39 01 00 00 00 00 02 D3 00 \
-	39 01 00 00 00 00 02 D4 00 \
-	39 01 00 00 00 00 02 F5 00 \
-	39 01 00 00 00 00 02 F6 00 \
-	39 01 00 00 00 00 02 F7 00 \
-	39 01 00 00 00 00 02 D2 01
+	39 00 00 40 00 00 04 FF 5A A5 06 \
+	39 00 00 40 00 00 02 C6 81 \
+	39 00 00 40 00 00 04 FF 5A A5 08 \
+	39 00 00 40 00 00 02 D7 00 \
+	39 00 00 40 00 00 04 FF 5A A5 08 \
+	39 00 00 40 00 00 09 ED FF FF FF FF FF FF FF FF \
+	39 00 00 40 00 00 09 EE FF FF FF FF FF FF FF FE \
+	39 00 00 40 00 00 04 FF 5A A5 08 \
+	39 00 00 40 00 00 02 D3 00 \
+	39 00 00 40 00 00 02 D4 00 \
+	39 00 00 40 00 00 02 F5 00 \
+	39 00 00 40 00 00 02 F6 00 \
+	39 00 00 40 00 00 02 F7 00 \
+	39 00 00 40 00 00 02 D2 01
 
 #define BOE_ILI97712A_FUNC7_TEMP_ON \
-	39 01 00 00 00 00 04 FF 5A A5 7E \
-	39 01 00 00 00 00 03 82 69 69 \
-	39 01 00 00 00 00 02 80 01 \
-	39 01 00 00 00 00 02 86 69 \
-	39 01 00 00 00 00 04 FF 5A A5 00
+	39 00 00 40 00 00 04 FF 5A A5 7E \
+	39 00 00 40 00 00 03 82 69 69 \
+	39 00 00 40 00 00 02 80 01 \
+	39 00 00 40 00 00 02 86 69 \
+	39 00 00 40 00 00 04 FF 5A A5 00
